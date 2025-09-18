@@ -1,33 +1,42 @@
-function hitungAngsuran() {
-  const harga = +document.getElementById("harga").value;
-  const dpPersen = +document.getElementById("dp").value;
-  const tenorTahun = +document.getElementById("tenor").value;
+function hitungKonversiSuhu() {
+  const nilaiInput = document.getElementById("nilaiSuhu");
+  const satuanAwal = document.getElementById("awalSuhu");
+  const satuanKonversi = document.getElementById("konversiSuhu");
+  const hasilDiv = document.getElementById("hasil");
 
-  if (!harga || !dpPersen || !tenorTahun) {
-    alert("Harap isi semua input dengan benar!");
-    return;
-  }
-  if (dpPersen < 0 || dpPersen > 100) {
-    alert("DP harus antara 0% - 100%");
+  if (!nilaiInput || !satuanAwal || !satuanKonversi) {
+    alert("Form konversi suhu tidak lengkap!");
     return;
   }
 
-  const bunga = harga * 0.2; // bunga 20%
-  const dpNominal = (dpPersen / 100) * harga;
-  const bulan = tenorTahun * 12;
-  const angsuran = ((harga + bunga) - dpNominal) / bulan;
+  const nilai = parseFloat(nilaiInput.value);
+  const dari = satuanAwal.value;
+  const ke = satuanKonversi.value;
 
-  document.getElementById("hasil").innerHTML = `
-    <h3>Hasil Perhitungan</h3>
-    <p>Harga Kendaraan: Rp ${harga.toLocaleString()}</p>
-    <p>DP (${dpPersen}%): Rp ${dpNominal.toLocaleString()}</p>
-    <p>Tenor: ${tenorTahun} tahun (${bulan} bulan)</p>
-    <p>Bunga (20%): Rp ${bunga.toLocaleString()}</p>
-    <hr>
-    <p><strong>Angsuran per Bulan: Rp ${angsuran.toLocaleString()}</strong></p>
-  `;
-}
+  if (isNaN(nilai)) {
+    hasilDiv.innerHTML = "<span style='color:red'>Masukkan nilai suhu yang valid!</span>";
+    return;
+  }
+  if (dari === ke) {
+    hasilDiv.innerHTML = `<h3>Hasil Konversi</h3><p>${nilai} ${dari} = ${nilai} ${ke}</p>`;
+    return;
+  }
 
-function resetHasil() {
-  document.getElementById("hasil").innerHTML = "";
+  let hasil;
+  // Konversi suhu
+  if (dari === "Celcius" && ke === "Fahrenheit") {
+    hasil = (nilai * 9/5) + 32;
+  } else if (dari === "Celcius" && ke === "Kelvin") {
+    hasil = nilai + 273.15;
+  } else if (dari === "Fahrenheit" && ke === "Celcius") {
+    hasil = (nilai - 32) * 5/9;
+  } else if (dari === "Fahrenheit" && ke === "Kelvin") {
+    hasil = ((nilai - 32) * 5/9) + 273.15;
+  } else if (dari === "Kelvin" && ke === "Celcius") {
+    hasil = nilai - 273.15;
+  } else if (dari === "Kelvin" && ke === "Fahrenheit") {
+    hasil = ((nilai - 273.15) * 9/5) + 32;
+  }
+
+  hasilDiv.innerHTML = `<h3>Hasil Konversi</h3><p>${nilai} ${dari} = ${hasil.toFixed(2)} ${ke}</p>`;
 }
