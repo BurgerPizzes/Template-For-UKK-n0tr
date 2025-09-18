@@ -13,7 +13,7 @@
     <header>
         <nav class="navbar section-content">
             <a href="index.html" class="nav-logo">
-                <img src="image/cs.PNG" alt="ToMotors Logo" class="nav-logo-image">
+                <img src="image/KonversiSuhuLogo.png" alt="ToMotors Logo" class="nav-logo-image">
             </a>
             <ul class="nav-menu">
                 <li class="nav-time">
@@ -23,7 +23,7 @@
                     <a href="#about" class="nav-link">About</a>
                 </li>
                 <li class="nav-time">
-                    <a href="#calculator" class="nav-link">Calculator</a>
+                    <a href="#app" class="nav-link">Konversi Suhu</a>
                 </li>
                 <li class="nav-time">
                     <a href="#contact" class="nav-link">Contact</a>
@@ -37,21 +37,21 @@
             <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <div class="hero" style="background: url('image/Banner1.jpg') no-repeat center center/cover">
-                            <h1>“Selamat Datang di ToMotors”</h1>
-                            <p>Solusi praktis menghitung angsuran kendaraan Anda, cepat dan mudah</p>
+                        <div class="hero" style="background: url('image/Banner1.png') no-repeat center center/cover">
+                            <h1>“Selamat Datang di Konversi Suhu”</h1>
+                            <p>Solusi praktis mengkonversi suhu, cepat dan mudah</p>
                             <a href="#about" class="button-mulai">Mulai Sekarang</a>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <div class="hero" style="background: url('image/Banner2.jpg') no-repeat center center/cover">
-                            <h1>“Hitung Angsuran Lebih Mudah”</h1>
-                            <p>Masukkan harga, DP, dan tenor, hasil cicilan langsung muncul.</p>
-                            <a href="#calculator" class="button-hitung">Hitung Sekarang</a>
+                        <div class="hero" style="background: url('image/Banner2.png') no-repeat center center/cover">
+                            <h1>“Mengkonversi Suhu Lebih Mudah”</h1>
+                            <p>Masukkan Suhu, Celcius, Fahrenheit, Dan Kelvin hasil suhu langsung muncul.</p>
+                            <a href="#app" class="button-hitung">Konversikan Sekarang</a>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <div class="hero" style="background: url(image/Banner3.jpg) no-repeat center center/cover">
+                        <div class="hero" style="background: url(image/Banner3.png) no-repeat center center/cover">
                             <h1>“Hubungi Kami”</h1>
                             <p>Tim kami siap membantu menjawab pertanyaan dan kebutuhan Anda.</p>
                             <a href="#contact" class="button-hubungi">Hubungi Sekarang</a>
@@ -59,7 +59,7 @@
                     </div>
                 </div>
 
-                <!-- Control -->
+
                 <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Previous</span>
@@ -74,36 +74,51 @@
         <section class="about-section" id="about">
             <div class="section-content">
                 <div class="about-image-wrapper">
-                    <img src="image/KY.png" alt="About ToMotors" class="about-image">
+                    <img src="image/earth1.png" alt="About ToMotors" class="about-image">
                 </div>
                 <div class="about-details">
                     <h2 class="section-title">About Us</h2>
-                    <p class="text">Kalkulator Angsuran Kendaraan hadir untuk membantu Anda menghitung cicilan mobil maupun motor dengan mudah. Cukup masukkan harga kendaraan, uang muka, dan tenor, maka estimasi angsuran bulanan akan langsung terlihat. Dengan tampilan sederhana dan perhitungan yang cepat, kami ingin memberikan solusi praktis bagi siapa pun yang berencana membeli kendaraan secara kredit. Layanan ini dirancang agar Anda dapat merencanakan keuangan lebih baik, mengetahui kemampuan cicilan sejak awal, dan membuat keputusan pembelian yang lebih bijak.</p>
+                    <p class="text">KonversiSuhu ini dibuat untuk memudahkan pengguna dalam menghitung dan mengubah nilai suhu dari satu satuan ke satuan lainnya, seperti Celcius, Fahrenheit, dan Kelvin. Dengan antarmuka yang sederhana dan mudah diggunakan, pengguna cukup memasukkan nilai suhu lalu memilih satuan yang ingin dikonversikan. Hasil perhitungan akan langsung ditampilkan secara akurat dan cepat.</p>
                 </div>
             </div>
         </section>
 
-        <section class="calculator-section" id="calculator">
+
+        <section class="konversi-section" id="app">
             <div class="section-content">
-                <h2 class="section-title-cal">Kalkulator Angsuran</h2>
-                <form id="kreditForm" class="calculator-form">
-                    <label for="harga">Harga Kendaraan (Rp):</label>
-                    <input type="number" id="harga" required min="0">
+                <h2 class="section-title-kon">Konversi Suhu</h2>
+                <form id="konversiForm" class="konversi-form">
 
-                    <label for="dp">DP (%):</label>
-                    <input type="number" id="dp" required min="0" max="100">
 
-                    <label for="tenor">Tenor (Tahun):</label>
-                    <input type="number" id="tenor" required min="1">
+                    <label for="nilai">Nilai Suhu</label>
+                    <input type="number" id="nilaiSuhu" required min="0">
+
+                    <label for="awal-suhu">Satuan Suhu Awal</label>
+                    <select id="awalSuhu" class="form-select">
+                        <option value="Celcius">Celcius</option>
+                        <option value="Fahrenheit">Fahrenheit</option>
+                        <option value="Kelvin">Kelvin</option>
+                    </select>
+                    
+                    <label for="konversi-suhu">Satuan Suhu Konversi</label>
+                    <select id="konversiSuhu" class="form-select">
+                        <option value="Celcius">Celcius</option>
+                        <option value="Fahrenheit">Fahrenheit</option>
+                        <option value="Kelvin">Kelvin</option>
+                    </select>
 
                     <div class="form-buttons">
-                        <button type="button" onclick="hitungAngsuran()">Hitung</button>
-                        <button type="reset" onclick="resetHasil()">Reset</button>
+                        <button type="button" onclick="hitungKonversiSuhu()">Konversikan</button>
                     </div>
+
                 </form>
-                <div id="hasil" class="hasil"></div>
+                <div id="hasil" class="hasil">
+                    <h3>Hasil Konversi:</h3>
+                    <p id="hasilText">-</p> 
+                </div>
             </div>
         </section>
+        
 
         <section class="contact-section" id="contact">
             <h2 class="section-title">Contact Us</h2>
@@ -125,7 +140,7 @@
         </section>
         <footer class="footer-section">
             <div class="section-content">
-                <p class="copyright-text">&copy; 2025 ToMotors. All Rights Reserved</p>
+                <p class="copyright-text">&copy; 2025 RevSuhu. All Rights Reserved</p>
             </div>
         </footer>
     </main>
