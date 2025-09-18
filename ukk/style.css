@@ -266,13 +266,13 @@ header .navbar {
 }
 
 /* Calculator Section */
-.calculator-section {
+.konversi-section {
     background: var(--dark-color);
     padding: 100px 0;
     border-top: 1px solid #ddd;
 }
 
-.section-title-cal {
+.section-title-kon {
     color: var(--white-color);
     text-align: center;
     padding: 60px 0 80px; /* Adjusted padding */
@@ -280,7 +280,7 @@ header .navbar {
     font-size: var(--font-size-xl);
 }
 
-.section-title-cal::after {
+.section-title-kon::after {
     content: "";
     width: 80px;
     height: 5px;
@@ -290,7 +290,7 @@ header .navbar {
     background: var(--secondary-color);
 }
 
-.calculator-form {
+.konversi-form {
     max-width: 450px; /* Increased max-width */
     margin: auto;
     display: flex;
@@ -301,14 +301,14 @@ header .navbar {
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-.calculator-form label {
+.konversi-form label {
     color: var(--white-color);
     margin-top: 15px; /* Adjusted margin */
     font-size: var(--font-size-n);
     font-weight: var(--font-weight-medium);
 }
 
-.calculator-form input {
+.konversi-form input {
     padding: 10px; /* Adjusted padding */
     margin-top: 8px; /* Adjusted margin */
     border: 1px solid var(--medium-gray-color);
@@ -317,7 +317,7 @@ header .navbar {
     color: var(--dark-color);
 }
 
-.calculator-form input:focus {
+.konversi-form input:focus {
     border-color: var(--secondary-color);
     box-shadow: 0 0 0 0.2rem rgba(243, 150, 28, 0.25); /* Focus shadow */
     outline: none;
